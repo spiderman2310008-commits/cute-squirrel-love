@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Comic Sans MS', cursive;
+      background: linear-gradient(135deg, #ffd6e0, #c9f0ff);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-top: 30px;
+      color: #ff4d88;
+    }
+
+    .squirrel {
+      width: 200px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .letter {
+      font-size: 60px;
+      cursor: pointer;
+      margin-top: -20px;
+      transition: 0.2s;
+    }
+
+    .letter:hover {
+      transform: scale(1.2);
+    }
+
+    #question {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff3385;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      margin: 10px;
+    }
+
+    #yes {
+      background-color: #ff66a3;
+      color: white;
+    }
+
+    #no {
+      background-color: #ccc;
+      position: absolute;
+    }
+
+    #finalMessage {
+      display: none;
+      margin-top: 30px;
+      font-size: 22px;
+      color: #ff3385;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* HEART STYLE */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Hey… 🐿️💖</h1>
+
+  <!-- REAL SQUIRREL -->
+  <img class="squirrel" src="data:image/jpeg;base64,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">
+
+  <!-- LETTER -->
+  <div class="letter" id="letter">💌</div>
+
+  <!-- QUESTION -->
+  <div id="question">
+    🐿️ Mayank wants to pet me too… <br>
+    and honestly… I want him as a dad 🥺💖 <br><br>
+    Do you agree? 💕 <br><br>
+
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 🙈</button>
+  </div>
+
+  <!-- FINAL MESSAGE -->
+  <div id="finalMessage">
+    💕 You made a good choice! 💕 <br><br>
+    We just started talking… but honestly, <br>
+    you already feel so special 🌸 <br><br>
+    You’re genuinely beautiful — not just looks, <br>
+    but your vibe, your energy, everything ✨ <br><br>
+    I’m really glad we met 💖
+  </div>
+
+<script>
+  const letter = document.getElementById("letter");
+  const question = document.getElementById("question");
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const finalMessage = document.getElementById("finalMessage");
+
+  // Click letter
+  letter.onclick = () => {
+    question.style.display = "block";
+    letter.style.display = "none";
+  };
+
+  // No button runs away
+  noBtn.onmouseover = () => {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+  };
+
+  // YES CLICK → HEART EXPLOSION 💥
+  yesBtn.onclick = () => {
+    question.style.display = "none";
+    finalMessage.style.display = "block";
+
+    // 💥 BIG BURST
+    for (let i = 0; i < 100; i++) {
+      createHeart();
+    }
+
+    // 💕 CONTINUOUS HEART SHOWER
+    setInterval(() => {
+      for (let i = 0; i < 15; i++) {
+        createHeart();
+      }
+    }, 150);
+  };
+
+  // Heart generator
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    const hearts = ["💖","💘","💝","💕","💗"];
+    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 40) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }
+</script>
+
+</body>
+</html>
